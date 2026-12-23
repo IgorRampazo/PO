@@ -4,6 +4,13 @@ import sortings.list.SelectionSort;
 
 void main()
 {
+    final String folder = "sort_files/";
+    java.io.File dir = new java.io.File(folder);
+
+    if (!dir.exists())
+        dir.mkdir();
+
+
     System.out.println("\n***** Lista *****\n");
 
     System.out.println("\n * Bubble Sort");
@@ -23,6 +30,6 @@ void main()
 
     System.out.println("\n***** Arquivo *****\n");
 
-    sortings.file.BubbleSort bubbleSortFile = new sortings.file.BubbleSort("bubble_sort", 10);
+    sortings.file.BubbleSort bubbleSortFile = new sortings.file.BubbleSort(folder + "bubble_sort", 10);
     bubbleSortFile.sort();
 }

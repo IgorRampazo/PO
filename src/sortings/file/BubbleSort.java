@@ -3,6 +3,8 @@ package sortings.file;
 import sortings.SortFileDefault;
 import structures.file.File;
 
+import java.util.Scanner;
+
 public class BubbleSort extends SortFileDefault
 {
     // ____________________________________ //
@@ -39,6 +41,6 @@ public class BubbleSort extends SortFileDefault
         }
 
         aux.show("Depois:\t");
-        aux.clear();
+        aux.closeRequest();
     }
 }

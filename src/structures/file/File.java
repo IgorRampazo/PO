@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class File
 {
@@ -133,5 +134,14 @@ public class File
     public void clear()
     {
         save(List.of());
+    }
+
+    public void closeRequest()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Apagar o arquivo? (> 0 = Sim / <= 0 = Não): ");
+
+        if (scanner.nextInt() > 0)
+            clear();
     }
 }
