@@ -23,21 +23,18 @@ public class SelectionSort extends SortFileDefault
 
         aux.show("Antes:\t");
 
-//        for (int i = 0; i < n; i++)
-//        {
-//            menor = false;
-//
-//            for (int j = 0; j < n - 1 - i; j++)
-//            {
-//                if (aux.read(j + 1) < aux.read(j))
-//                {
-//                    aux.replace(j, j + 1);
-//                    trocou = true;
-//                }
-//            }
-//        }
+        for (int i = 0; i < n; i++)
+        {
+            menor = i;
+
+            for (int j = i; j < n; j++)
+                if (aux.read(j) < aux.read(menor))
+                    menor = j;
+
+            aux.replace(menor, i);
+        }
 
         aux.show("Depois:\t");
-        aux.clear();
+        aux.closeRequest();
     }
 }

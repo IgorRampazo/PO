@@ -1,35 +1,83 @@
+
 import sortings.list.BubbleSort;
 import sortings.list.InsertionSort;
 import sortings.list.SelectionSort;
 
 void main()
 {
-    final String folder = "sort_files/";
-    java.io.File dir = new java.io.File(folder);
+    Scanner scanner = new Scanner(System.in);
+    String folder = "sort_files/";
 
-    if (!dir.exists())
-        dir.mkdir();
+    new File(folder).mkdirs();
 
+    int mode;
 
-    System.out.println("\n***** Lista *****\n");
+    do
+    {
+        System.out.println("\n$ ********** Ordenações ********** $\n");
+        System.out.print("(1) Lista / (2) Arquivo / (3) Vetor / (0) Sair: ");
 
-    System.out.println("\n * Bubble Sort");
+        mode = scanner.nextInt();
 
-    BubbleSort bubbleSortList = new BubbleSort(10);
-    bubbleSortList.sort();
+        switch (mode)
+        {
+            case 1 -> listMenu(scanner);
+            case 2 -> fileMenu(scanner, folder);
+        }
 
-    System.out.println("\n * Selection Sort");
+    } while (mode != 0);
+}
 
-    SelectionSort selectionSort = new SelectionSort(10);
-    selectionSort.sort();
+void listMenu(Scanner scanner)
+{
+    int option;
 
-    System.out.println("\n * Insertion Sort");
+    do
+    {
+        option = getMenu(scanner, "Lista");
 
-    InsertionSort insertionSort = new InsertionSort();
-    insertionSort.sort();
+        switch (option)
+        {
+            case 1 -> new BubbleSort(10).sort();
+            case 2 -> new SelectionSort(10).sort();
+            case 3 -> new InsertionSort().sort();
+        }
 
-    System.out.println("\n***** Arquivo *****\n");
+    } while (option != 0);
+}
 
-    sortings.file.BubbleSort bubbleSortFile = new sortings.file.BubbleSort(folder + "bubble_sort", 10);
-    bubbleSortFile.sort();
+void fileMenu(Scanner scanner, String folder)
+{
+    int option;
+
+    do
+    {
+        option = getMenu(scanner, "Arquivo");
+
+        switch (option)
+        {
+            case 1 -> new sortings.file.BubbleSort(folder + "bubble_sort", 10).sort();
+            case 2 -> new sortings.file.SelectionSort(folder + "selection_sort", 10).sort();
+            case 3 -> new sortings.file.InsertionSort(folder + "insertion_sort").sort();
+        }
+
+    } while (option != 0);
+}
+
+int getMenu(Scanner scanner, String title)
+{
+    System.out.print("\033[H\033[2J");
+
+    System.out.flush();
+
+    System.out.println("\n******** " + title + " ********\n");
+
+    System.out.println("(1) - Bubble Sort");
+    System.out.println("(2) - Selection Sort");
+    System.out.println("(3) - Insertion Sort");
+    System.out.println("(0) - Voltar...");
+
+    System.out.print(": ");
+
+    return scanner.nextInt();
 }

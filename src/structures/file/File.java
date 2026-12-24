@@ -139,7 +139,7 @@ public class File
     public void closeRequest()
     {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Apagar o arquivo? (> 0 = Sim / <= 0 = Não): ");
+        System.out.print("\nApagar o arquivo? (> 0 = Sim / <= 0 = Não): ");
 
         if (scanner.nextInt() > 0)
             clear();
