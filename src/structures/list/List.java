@@ -122,7 +122,7 @@ public class List
 
     public void show(String title)
     {
-        System.out.printf(title);
+        System.out.printf(title + "\t");
         show();
     }
 }

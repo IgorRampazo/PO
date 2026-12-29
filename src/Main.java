@@ -23,6 +23,7 @@ void main()
         {
             case 1 -> listMenu(scanner);
             case 2 -> fileMenu(scanner, folder);
+            case 3 -> vectorMenu(scanner);
         }
 
     } while (mode != 0);
@@ -59,6 +60,24 @@ void fileMenu(Scanner scanner, String folder)
             case 1 -> new sortings.file.BubbleSort(folder + "bubble_sort", 10).sort();
             case 2 -> new sortings.file.SelectionSort(folder + "selection_sort", 10).sort();
             case 3 -> new sortings.file.InsertionSort(folder + "insertion_sort").sort();
+        }
+
+    } while (option != 0);
+}
+
+void vectorMenu(Scanner scanner)
+{
+    int option;
+
+    do
+    {
+        option = getMenu(scanner, "Vetor");
+
+        switch (option)
+        {
+            case 1 -> new sortings.vector.BubbleSort(10).sort();
+            case 2 -> new sortings.vector.SelectionSort(10).sort();
+            case 3 -> new sortings.vector.InsertionSort(10).sort();
         }
 
     } while (option != 0);

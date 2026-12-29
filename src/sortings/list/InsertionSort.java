@@ -62,7 +62,6 @@ public class InsertionSort extends SortListDefault
                 novo.setPrevNext(ant, cur);
             }
 
-
             getList().show("Depois:\t");
 
             value = scanner.nextInt();

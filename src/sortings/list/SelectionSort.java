@@ -33,7 +33,6 @@ public class SelectionSort extends SortListDefault
             replace(i, menor);
         }
 
-
         getList().show("Depois:\t");
     }
 }

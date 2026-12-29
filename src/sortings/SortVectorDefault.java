@@ -16,6 +16,13 @@ public abstract class SortVectorDefault
     // ____________________________________ //
     // ********** Construtor(es) ********** //
 
+    public int[] getVector() { return vector; }
+    public void setVector(int[] vector) { this.vector = vector; }
+
+
+    // ____________________________________ //
+    // ********** Construtor(es) ********** //
+
     public SortVectorDefault(int lenght)
     {
         this.vector = new int[lenght];
@@ -39,5 +46,25 @@ public abstract class SortVectorDefault
         int aux = vector[i];
         vector[i] = vector[j];
         vector[j] = aux;
+    }
+
+    public void show()
+    {
+        int i;
+
+        System.out.printf("[");
+
+        for (i = 0; i < vector.length; i++)
+            System.out.printf("[" + vector[i] + "]");
+
+        System.out.printf("]");
+
+        System.out.println();
+    }
+
+    public void show(String title)
+    {
+        System.out.printf(title + "\t");
+        show();
     }
 }

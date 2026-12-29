@@ -87,7 +87,7 @@ public class File
 
     public void show(String titulo)
     {
-        System.out.print(titulo + "[");
+        System.out.print(titulo + "\t" + "[");
 
         for (int i = 0; i < size(); i++)
             System.out.print("[" + read(i) + "]");
