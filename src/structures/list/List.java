@@ -48,6 +48,59 @@ public class List
     public int getLenght() { return lenght; }
     public void setLenght(int lenght) { this.lenght = lenght; }
 
+    public int getByKey(int key)
+    {
+        if (getLenght() <= 0)
+            return -1;
+        else
+        {
+            int count = 0;
+
+            Node aux = getStart();
+            while (aux != null && count != key)
+            {
+                count++;
+                aux = aux.getNext();
+            }
+
+            return aux.getValue();
+        }
+    }
+
+    public void setByKey(int key, int value)
+    {
+        if (getLenght() >= 0 && key < getLenght())
+        {
+            int count = 0;
+
+            Node aux = getStart();
+            while (aux != null && count != key)
+            {
+                count++;
+                aux = aux.getNext();
+            }
+
+            aux.setValue(value);
+        }
+    }
+
+    public void setList(List target, List source)
+    {
+        target.setStart(source.getStart());
+        target.setEnd(source.getEnd());
+        target.setLenght(source.getLenght());
+    }
+
+    public List getCopy()
+    {
+        List list = new List();
+
+        for (Node aux = getStart(); aux != null; aux = aux.getNext())
+            list.add(aux.getValue());
+
+        return list;
+    }
+
 
     // _______________________________ //
     // ********** Operações ********** //
@@ -124,5 +177,16 @@ public class List
     {
         System.out.printf(title + "\t");
         show();
+    }
+
+    public int max()
+    {
+        int maior = 0;
+
+        for (Node aux = getStart(); aux != null; aux = aux.getNext())
+            if (aux.getValue() > maior)
+                maior = aux.getValue();
+
+        return maior;
     }
 }

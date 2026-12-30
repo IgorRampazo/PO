@@ -67,4 +67,21 @@ public abstract class SortVectorDefault
         System.out.printf(title + "\t");
         show();
     }
+
+    public int max()
+    {
+        int maior = 0;
+
+        for (int i = 0; i < vector.length; i++)
+            if (vector[i] > maior)
+                maior = vector[i];
+
+        return maior;
+    }
+
+    public void copy(int[] target, int[] source)
+    {
+        for (int i = 0; i < source.length; i++)
+            target[i] = source[i];
+    }
 }

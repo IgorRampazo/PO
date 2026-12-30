@@ -144,4 +144,15 @@ public class File
         if (scanner.nextInt() > 0)
             clear();
     }
+
+    public int max()
+    {
+        int maior = 0;
+
+        for (int i = 0; i < size(); i++)
+            if (read(i) > maior)
+                maior = read(i);
+
+        return maior;
+    }
 }
