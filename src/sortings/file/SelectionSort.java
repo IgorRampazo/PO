@@ -35,6 +35,6 @@ public class SelectionSort extends SortFileDefault
         }
 
         aux.show("Depois:\t");
-        aux.closeRequest();
+        aux.clear();
     }
 }

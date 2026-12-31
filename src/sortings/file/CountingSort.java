@@ -47,5 +47,6 @@ public class CountingSort extends SortFileDefault
             file.write(i, out[i]);
 
         file.show("Depois:\t");
+        file.clear();
     }
 }

@@ -95,10 +95,6 @@ public class File
         System.out.println("]");
     }
 
-    public void close()
-    {
-    }
-
     private List<String> readLines()
     {
         try
@@ -134,15 +130,6 @@ public class File
     public void clear()
     {
         save(List.of());
-    }
-
-    public void closeRequest()
-    {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("\nApagar o arquivo? (> 0 = Sim / <= 0 = Não): ");
-
-        if (scanner.nextInt() > 0)
-            clear();
     }
 
     public int max()

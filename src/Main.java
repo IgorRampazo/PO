@@ -1,8 +1,5 @@
 
-import sortings.list.BubbleSort;
-import sortings.list.CountingSort;
-import sortings.list.InsertionSort;
-import sortings.list.SelectionSort;
+import sortings.list.*;
 
 void main()
 {
@@ -44,6 +41,8 @@ void listMenu(Scanner scanner)
             case 2 -> new SelectionSort(10).sort();
             case 3 -> new InsertionSort().sort();
             case 4 -> new CountingSort(10).sort();
+            case 5 -> new ShakerSort(10).sort();
+            case 6 -> new CombSort(10).sort();
         }
 
     } while (option != 0);
@@ -63,6 +62,8 @@ void fileMenu(Scanner scanner, String folder)
             case 2 -> new sortings.file.SelectionSort(folder + "selection_sort", 10).sort();
             case 3 -> new sortings.file.InsertionSort(folder + "insertion_sort").sort();
             case 4 -> new sortings.file.CountingSort(folder + "counting_sort", 10).sort();
+            case 5 -> new sortings.file.ShakerSort(folder + "shaker_sort", 10).sort();
+            case 6 -> new sortings.file.ShakerSort(folder + "comb_sort", 10).sort();
         }
 
     } while (option != 0);
@@ -82,6 +83,8 @@ void vectorMenu(Scanner scanner)
             case 2 -> new sortings.vector.SelectionSort(10).sort();
             case 3 -> new sortings.vector.InsertionSort(10).sort();
             case 4 -> new sortings.vector.CountingSort(10).sort();
+            case 5 -> new sortings.vector.ShakerSort(10).sort();
+            case 6 -> new sortings.vector.CombSort(10).sort();
         }
 
     } while (option != 0);
@@ -99,6 +102,8 @@ int getMenu(Scanner scanner, String title)
     System.out.println("(2) - Selection Sort");
     System.out.println("(3) - Insertion Sort");
     System.out.println("(4) - Counting Sort");
+    System.out.println("(5) - Shaker Sort");
+    System.out.println("(6) - Comb Sort");
     System.out.println("(0) - Voltar...");
 
     System.out.print(": ");

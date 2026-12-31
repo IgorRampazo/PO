@@ -67,6 +67,25 @@ public class List
         }
     }
 
+    public Node getNodeByKey(int key)
+    {
+        if (getLenght() <= 0)
+            return null;
+        else
+        {
+            int count = 0;
+
+            Node aux = getStart();
+            while (aux != null && count != key)
+            {
+                count++;
+                aux = aux.getNext();
+            }
+
+            return aux;
+        }
+    }
+
     public void setByKey(int key, int value)
     {
         if (getLenght() >= 0 && key < getLenght())

@@ -52,6 +52,6 @@ public class InsertionSort extends SortFileDefault
             aux.show("Depois");
         }
 
-        aux.closeRequest();
+        aux.clear();
     }
 }

@@ -52,9 +52,9 @@ Projeto de estudos em Java para implementar métodos de ordenação em três est
     <tr>
       <td><strong>Shake Sort</strong></td>
       <td>Variação do Bubble Sort que percorre a estrutura nos dois sentidos.</td>
-      <td align="center">⏳</td>
-      <td align="center">⏳</td>
-      <td align="center">⏳</td>
+      <td align="center">✅</td>
+      <td align="center">✅</td>
+      <td align="center">✅</td>
       <td>Em breve</td>
     </tr>
     <tr>
@@ -76,9 +76,9 @@ Projeto de estudos em Java para implementar métodos de ordenação em três est
     <tr>
       <td><strong>Comb Sort</strong></td>
       <td>Variação do Bubble Sort que compara elementos distantes, reduzindo o intervalo aos poucos.</td>
-      <td align="center">⏳</td>
-      <td align="center">⏳</td>
-      <td align="center">⏳</td>
+      <td align="center">✅</td>
+      <td align="center">✅</td>
+      <td align="center">✅</td>
       <td>Em breve</td>
     </tr>
     <tr>
